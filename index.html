@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastic Pollution Awareness - EVS Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-green: #2e7d32;
+            --dark-green: #1b5e20;
+            --light-green: #66bb6a;
+            --accent-blue: #0097a7;
+            --light-bg: #f0f8ff;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e0f7f4 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-20px) translateX(-10px); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header p {
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        header .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        header .stat-box {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        header .stat-box strong {
+            display: block;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--dark-green);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--light-green);
+            transform: translateY(-3px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--light-green);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-green);
+            animation: fadeInUp 0.8s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-size: 2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: var(--light-green);
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        li:hover {
+            padding-left: 40px;
+            color: var(--accent-blue);
+        }
+
+        li::before {
+            content: '??';
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+
+        /* Statistics Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(46,125,50,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46,125,50,0.5);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0,151,167,0.1) 0%, rgba(102,187,106,0.1) 100%);
+            border-left: 4px solid var(--accent-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer .footer-links {
+            margin-top: 15px;
+        }
+
+        footer a {
+            color: var(--light-green);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            transform: scale(1.1);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-green);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+
+        .back-to-top:hover {
+            background: var(--dark-green);
+            transform: translateY(-5px);
+        }
+
+        .back-to-top.show {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1><i class="fas fa-water"></i> Plastic Pollution Awareness</h1>
+    <p>?? Environmental Studies (EVS) Project - 1st Year</p>
+    <div class="stats">
+        <div class="stat-box">
+            <strong>8 Million</strong>
+            <span>Tons of plastic in oceans yearly</span>
+        </div>
+        <div class="stat-box">
+            <strong>1000+</strong>
+            <span>Years to decompose</span>
+        </div>
+        <div class="stat-box">
+            <strong>100%</strong>
+            <span>Preventable with action</span>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="#intro"><i class="fas fa-home"></i> Introduction</a>
+    <a href="#causes"><i class="fas fa-exclamation-circle"></i> Causes</a>
+    <a href="#effects"><i class="fas fa-skull-crossbones"></i> Effects</a>
+    <a href="#solutions"><i class="fas fa-lightbulb"></i> Solutions</a>
+    <a href="#action"><i class="fas fa-hands-helping"></i> Take Action</a>
+</nav>
+
+<div class="container">
+
+    <div class="section" id="intro">
+        <h2><i class="fas fa-book-open"></i> Introduction</h2>
+        <p>Plastic pollution is one of the most serious environmental challenges of our time. Every year, millions of tons of plastic waste end up in our oceans, landfills, and ecosystems. Once in the environment, plastic can take <strong>hundreds to thousands of years</strong> to decompose, causing devastating harm to nature and all life forms.</p>
+        <div class="highlight-box">
+            ?? <strong>Did you know?</strong> A single plastic bag takes approximately 20 years to decompose, while a plastic bottle can take up to 450 years!
+        </div>
+    </div>
+
+    <div class="section" id="causes">
+        <h2><i class="fas fa-industry"></i> Major Causes</h2>
+        <ul>
+            <li><strong>Single-Use Plastics:</strong> Bags, straws, cups, and packaging designed for one-time use</li>
+            <li><strong>Improper Waste Disposal:</strong> Lack of proper waste management systems in many regions</li>
+            <li><strong>Limited Recycling Infrastructure:</strong> Many communities lack adequate recycling facilities</li>
+            <li><strong>Industrial Waste:</strong> Manufacturing and industries releasing plastic waste into environments</li>
+            <li><strong>Consumer Behavior:</strong> Increasing demand for plastic products due to convenience</li>
+            <li><strong>Microplastics:</strong> Breakdown of larger plastics into tiny particles</li>
+        </ul>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">40%</div>
+                <div class="label">Plastic is single-use</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">9%</div>
+                <div class="label">Is actually recycled</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">79%</div>
+                <div class="label">Ends in landfills</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="effects">
+        <h2><i class="fas fa-biohazard"></i> Severe Effects</h2>
+        <ul>
+            <li><strong>Water Pollution:</strong> Oceans and freshwater bodies contaminated with plastic debris</li>
+            <li><strong>Soil Degradation:</strong> Microplastics penetrate soil, reducing fertility</li>
+            <li><strong>Marine Life Harm:</strong> Fish, turtles, and whales ingesting plastic or becoming entangled</li>
+            <li><strong>Human Health Risks:</strong> Microplastics entering food chains and the human body</li>
+            <li><strong>Air Pollution:</strong> Toxic fumes released during plastic burning and decomposition</li>
+            <li><strong>Climate Impact:</strong> Plastic production and disposal contributing to greenhouse gases</li>
+        </ul>
+        <div class="highlight-box">
+            ?? <strong>Warning:</strong> Over 100,000 marine animals die annually from plastic entanglement and ingestion!
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">??</div>
+                <div class="label">Sea Turtles eating plastic</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">??</div>
+                <div class="label">Fish ingesting microplastics</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">??</div>
+                <div class="label">Birds affected by plastics</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="solutions">
+        <h2><i class="fas fa-recycle"></i> Sustainable Solutions</h2>
+        <ul>
+            <li><strong>Reduce Usage:</strong> Minimize consumption of plastic products and single-use items</li>
+            <li><strong>Reusable Alternatives:</strong> Use cloth bags, metal straws, and refillable containers</li>
+            <li><strong>Proper Recycling:</strong> Segregate and recycle plastic waste responsibly</li>
+            <li><strong>Support Green Initiatives:</strong> Choose eco-friendly products and companies</li>
+            <li><strong>Spread Awareness:</strong> Educate community members about plastic pollution</li>
+            <li><strong>Policy Support:</strong> Advocate for government regulations on single-use plastics</li>
+            <li><strong>Beach Cleanups:</strong> Participate in community cleanup activities</li>
+        </ul>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">??</div>
+                <div class="label">Reduce, Reuse, Recycle</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">??</div>
+                <div class="label">Choose Sustainable</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">??</div>
+                <div class="label">Join the Movement</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="action">
+        <h2><i class="fas fa-star"></i> What You Can Do Right Now</h2>
+        <ol style="margin-left: 20px;">
+            <li style="list-style-type: decimal; margin-bottom: 15px;">Stop using single-use plastic bags - carry a cloth or jute bag</li>
+            <li style="list-style-type: decimal; margin-bottom: 15px;">Switch to reusable water bottles and food containers</li>
+            <li style="list-style-type: decimal; margin-bottom: 15px;">Avoid plastic straws - use bamboo or metal alternatives</li>
+            <li style="list-style-type: decimal; margin-bottom: 15px;">Participate in local cleanup drives</li>
+            <li style="list-style-type: decimal; margin-bottom: 15px;">Share this message with friends and family</li>
+            <li style="list-style-type: decimal; margin-bottom: 15px;">Support businesses with eco-friendly practices</li>
+        </ol>
+        <button class="btn" onclick="alert('?? Thank you for committing to reduce plastic! Start today and inspire others!')">
+            <i class="fas fa-hand-fist"></i> I Commit to Action!
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    <p><strong>Created by Student | EVS Project 2026</strong></p>
+    <p>?? Making a difference, one step at a time ??</p>
+    <div class="footer-links">
+        <a href="#"><i class="fas fa-heart"></i> Share</a>
+        <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="#"><i class="fas fa-file"></i> Resources</a>
+    </div>
+</footer>
+
+<div class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+    // Back to Top Button
+    window.addEventListener('scroll', function() {
+        const backToTop = document.querySelector('.back-to-top');
+        if (window.scrollY > 300) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    // Smooth Scrolling for Navigation Links
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
